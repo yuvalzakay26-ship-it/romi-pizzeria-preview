@@ -39,6 +39,11 @@ export default function Footer() {
               <Icon name="kosher" size={16} />
               <span>כשר מהדרין</span>
             </span>
+            <span className="footer__rating">
+              <Icon name="star" size={14} />
+              <span className="footer__rating-num ltr">5.0</span>
+              <span className="footer__rating-note">דירוג גוגל</span>
+            </span>
           </div>
 
           <div className="footer__col">

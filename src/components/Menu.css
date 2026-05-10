@@ -408,17 +408,19 @@
   gap: 6px;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  color: var(--color-success);
-  padding-inline: var(--space-2);
-  padding-block: 4px;
+  color: #fff;
+  padding-inline: var(--space-3);
+  padding-block: 5px;
   border-radius: var(--radius-pill);
-  background: var(--color-success-soft);
-  transition: background var(--duration-fast) var(--ease-out);
+  background: var(--color-ink);
+  transition:
+    background var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
 }
 
 .menu__drink-order:hover {
-  background: var(--color-success);
-  color: #fff;
+  background: var(--color-accent);
+  transform: translateY(-1px);
 }
 
 .menu__footnote {

@@ -111,6 +111,29 @@
   color: var(--color-accent);
 }
 
+.footer__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.55);
+  align-self: flex-start;
+}
+
+.footer__rating .icon {
+  color: var(--color-gold);
+}
+
+.footer__rating-num {
+  font-weight: var(--weight-bold);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer__rating-note {
+  letter-spacing: var(--tracking-wide);
+}
+
 .footer__nav-link {
   font-size: var(--text-sm);
   color: rgba(255, 255, 255, 0.7);
