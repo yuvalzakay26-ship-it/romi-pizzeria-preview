@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(npm install *)",
+      "PowerShell(npm run *)",
+      "Bash(curl -sS http://localhost:5173/ -o response.html -w \"%{http_code}\\\\n\" --max-time 10)",
+      "Bash(curl -sS http://localhost:5173/src/main.jsx -o /dev/null -w \"main.jsx: %{http_code}\\\\n\" --max-time 10)",
+      "Bash(curl -sS http://localhost:5173/src/App.jsx -o /dev/null -w \"App.jsx: %{http_code}\\\\n\" --max-time 10)",
+      "Bash(curl -sS http://localhost:5173/src/components/Hero.jsx -o /dev/null -w \"Hero.jsx: %{http_code}\\\\n\" --max-time 10)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git -c user.email=mockup@yuval.digital -c 'user.name=yuval.digital build agent' commit -q -m 'Initial mockup build for Pizza Romi cold outreach *)"
+    ]
+  }
+}

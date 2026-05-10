@@ -1,0 +1,146 @@
+import Icon from './Icon';
+import { pizzas, pastries, drinks } from '../data/menu';
+import { waLink, waMessages } from '../lib/whatsapp';
+import './Menu.css';
+
+const navChips = [
+  { href: '#pizzas',   label: 'פיצות',           count: pizzas.length },
+  { href: '#pastries', label: 'מאפים תימניים',   count: pastries.length, accent: true },
+  { href: '#drinks',   label: 'שתייה',           count: 21 },
+];
+
+export default function Menu() {
+  return (
+    <section className="menu section" id="menu">
+      <div className="container">
+        <div className="menu__head">
+          <span className="eyebrow">התפריט</span>
+          <h2 className="section-title">מה אוכלים היום?</h2>
+          <p className="section-sub">
+            כל המחירים מעודכנים. אפשר להזמין כל פריט ישירות בוואטסאפ.
+          </p>
+        </div>
+
+        <nav className="menu__nav" aria-label="מעבר בין קטגוריות">
+          {navChips.map((c) => (
+            <a key={c.href} href={c.href} className={`menu__chip ${c.accent ? 'menu__chip--accent' : ''}`}>
+              <span>{c.label}</span>
+              <span className="menu__chip-count">{c.count}</span>
+            </a>
+          ))}
+        </nav>
+
+        {/* === Pizzas === */}
+        <div className="menu__group" id="pizzas">
+          <header className="menu__group-head">
+            <h3 className="menu__group-title">פיצות</h3>
+            <span className="menu__group-sub">11 פריטים · ממשולש ועד מגש משפחתי</span>
+          </header>
+          <ul className="menu__items">
+            {pizzas.map((item) => (
+              <MenuItem key={item.id} item={item} />
+            ))}
+          </ul>
+        </div>
+
+        {/* === Yemenite pastries (visually distinct) === */}
+        <div className="menu__group menu__group--feature" id="pastries">
+          <header className="menu__group-head menu__group-head--feature">
+            <div>
+              <span className="menu__group-flag">המיוחדים שלנו</span>
+              <h3 className="menu__group-title">מאפים תימניים</h3>
+              <p className="menu__group-tagline">
+                קאדה ומלאווח מהאבן — מסורת תימנית אמיתית, לצד פיצה איטלקית. הפריטים
+                שאי אפשר למצוא באף פיצרייה אחרת במעלה אדומים.
+              </p>
+            </div>
+            <span className="menu__group-mark" aria-hidden="true">
+              <Icon name="spark" size={28} />
+            </span>
+          </header>
+          <ul className="menu__items menu__items--feature">
+            {pastries.map((item) => (
+              <MenuItem key={item.id} item={item} feature />
+            ))}
+          </ul>
+        </div>
+
+        {/* === Drinks === */}
+        <div className="menu__group" id="drinks">
+          <header className="menu__group-head">
+            <h3 className="menu__group-title">שתייה</h3>
+            <span className="menu__group-sub">21 מבחר · בקבוקים גדולים, קטנים ופחיות</span>
+          </header>
+
+          {Object.values(drinks).map((cat) => (
+            <div key={cat.label} className="menu__drinks-block">
+              <div className="menu__drinks-block-head">
+                <span className="menu__drinks-block-name">{cat.label}</span>
+                <span className="menu__drinks-block-price">{cat.priceLabel} לפריט</span>
+              </div>
+              <ul className="menu__drinks-grid">
+                {cat.items.map((it) => (
+                  <li key={it.id} className="menu__drink">
+                    <span className="menu__drink-name">{it.name}</span>
+                    <a
+                      href={waLink(waMessages.item(it.name, cat.price))}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="menu__drink-order"
+                      aria-label={`הזמן ${it.name} בוואטסאפ`}
+                    >
+                      <Icon name="whatsapp" size={14} />
+                      <span>הזמן</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <p className="menu__footnote">
+          התפריט מבוסס על המידע המעודכן באתר ההזמנות של פיצה רומי. תיאורים והרכבי תוספות
+          יותאמו לפי בחירת בעל העסק לפני העלאה לאוויר.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function MenuItem({ item, feature = false }) {
+  const oos = item.outOfStock;
+  const label = oos ? 'אזל מהמלאי' : 'הזמן';
+
+  return (
+    <li className={`menu__item ${feature ? 'menu__item--feature' : ''} ${oos ? 'menu__item--oos' : ''}`}>
+      <div className="menu__item-head">
+        <div className="menu__item-title-row">
+          <h4 className="menu__item-name">{item.name}</h4>
+          <div className="menu__item-tags">
+            {item.popular && <span className="chip chip--popular">פופולרי</span>}
+            {item.signature && <span className="chip chip--gold">חתימת הבית</span>}
+          </div>
+        </div>
+        {item.desc && <p className="menu__item-desc">{item.desc}</p>}
+      </div>
+      <div className="menu__item-foot">
+        <span className="menu__item-price ltr">₪{item.price}</span>
+        {oos ? (
+          <span className="menu__item-oos">{label}</span>
+        ) : (
+          <a
+            href={waLink(waMessages.item(item.name, item.price))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="menu__item-order"
+            aria-label={`הזמן ${item.name} בוואטסאפ`}
+          >
+            <Icon name="whatsapp" size={16} />
+            <span>{label}</span>
+          </a>
+        )}
+      </div>
+    </li>
+  );
+}

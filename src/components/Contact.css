@@ -1,0 +1,113 @@
+.contact__head {
+  margin-block-end: var(--space-10);
+  text-align: start;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 720px) {
+  .contact__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+.contact__card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+}
+
+.contact__card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-ink-faint);
+}
+
+.contact__card--primary {
+  background: linear-gradient(155deg, var(--color-accent) 0%, #a82420 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: var(--shadow-accent);
+}
+
+.contact__card--primary:hover {
+  box-shadow: var(--shadow-accent-hover);
+}
+
+.contact__icon {
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-ghost);
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact__card--primary .contact__icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.contact__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.contact__label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-ink-muted);
+}
+
+.contact__card--primary .contact__label {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.contact__value {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+.contact__card--primary .contact__value {
+  color: #fff;
+}
+
+.contact__hint {
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.contact__card--primary .contact__hint {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.contact__card .icon:last-child {
+  color: var(--color-ink-faint);
+  flex-shrink: 0;
+}
+
+.contact__card--primary .icon:last-child {
+  color: rgba(255, 255, 255, 0.7);
+}
