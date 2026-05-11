@@ -104,7 +104,20 @@ export default function Menu() {
               </div>
               <ul className="menu__drinks-grid">
                 {cat.items.map((it) => (
-                  <li key={it.id} className="menu__drink">
+                  <li key={it.id} className={`menu__drink ${it.image ? 'menu__drink--with-image' : ''}`}>
+                    {it.image && (
+                      <div className="menu__drink-media">
+                        <picture>
+                          {it.imageWebp && <source srcSet={it.imageWebp} type="image/webp" />}
+                          <img
+                            src={it.image}
+                            alt={it.imageAlt || it.name}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </picture>
+                      </div>
+                    )}
                     <span className="menu__drink-name">{it.name}</span>
                     <a
                       href={waLink(waMessages.item(it.name, cat.price))}
