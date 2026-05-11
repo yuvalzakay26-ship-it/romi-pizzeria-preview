@@ -15,11 +15,11 @@ export const pizzas = [
 ];
 
 export const pastries = [
-  { id: 'kadeh', name: 'מאפה קאדה', price: 22, desc: 'מאפה תימני מהאבן — מסורת אמיתית', popular: true },
-  { id: 'kadeh-toppings', name: 'מאפה קאדה עם תוספות', price: 25, desc: 'קאדה עם תוספת לבחירתך', popular: true },
-  { id: 'malawach', name: 'פיצה מלאווח', price: 22, desc: 'בצק מלאווח עם רוטב וגבינה — חתימת הבית' },
-  { id: 'malawach-toppings', name: 'פיצה מלאווח עם תוספות', price: 25, desc: 'מלאווח עם תוספת' },
-  { id: 'garlic-bread', name: 'לחם שום של רומי', price: 12, desc: 'הסיגנייצ׳ר שלנו — חוזר ברגע שיש', outOfStock: true },
+  { id: 'kadeh', name: 'מאפה קאדה', price: 22, desc: 'מאפה תימני מהאבן — מסורת אמיתית', popular: true, image: '/images/kadeh.png', imageWebp: '/images/kadeh-thumb.webp', imageAlt: 'מאפה קאדה תימני זהוב עם גרגרי קצח' },
+  { id: 'kadeh-toppings', name: 'מאפה קאדה עם תוספות', price: 25, desc: 'קאדה עם תוספת לבחירתך', popular: true, image: '/images/kadeh.png', imageWebp: '/images/kadeh-thumb.webp', imageAlt: 'מאפה קאדה תימני עם תוספות' },
+  { id: 'malawach', name: 'פיצה מלאווח', price: 22, desc: 'בצק מלאווח עם רוטב וגבינה — חתימת הבית', image: '/images/malawach.jpg', imageWebp: '/images/malawach-thumb.webp', imageAlt: 'פיצה מלאווח עם גבינה ועגבניות' },
+  { id: 'malawach-toppings', name: 'פיצה מלאווח עם תוספות', price: 25, desc: 'מלאווח עם תוספת', image: '/images/malawach.jpg', imageWebp: '/images/malawach-thumb.webp', imageAlt: 'פיצה מלאווח עם תוספות' },
+  { id: 'garlic-bread', name: 'לחם שום של רומי', price: 12, desc: 'הסיגנייצ׳ר שלנו — חוזר ברגע שיש', outOfStock: true, image: '/images/garlic-bread.jpg', imageWebp: '/images/garlic-bread-thumb.webp', imageAlt: 'לחם שום עם גבינה נמסה' },
 ];
 
 export const drinks = {

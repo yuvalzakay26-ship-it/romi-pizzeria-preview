@@ -163,6 +163,42 @@
   flex-shrink: 0;
 }
 
+/* === Category banner (above pizza list, drinks list) === */
+.menu__banner {
+  position: relative;
+  inline-size: 100%;
+  block-size: 140px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin-block-end: var(--space-6);
+  box-shadow: 0 8px 22px rgba(var(--color-shadow-ink), 0.08);
+}
+
+@media (min-width: 720px) {
+  .menu__banner {
+    block-size: 180px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu__banner {
+    block-size: 220px;
+  }
+}
+
+.menu__banner picture,
+.menu__item-media picture {
+  display: contents;
+}
+
+.menu__banner-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* === Items === */
 .menu__items {
   display: grid;
@@ -234,6 +270,69 @@
 .menu__item--oos:hover {
   transform: none;
   box-shadow: none;
+}
+
+/* === Item with image (pastries) === */
+.menu__item--with-image {
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+@media (min-width: 720px) {
+  .menu__item--with-image {
+    padding: var(--space-5);
+  }
+}
+
+.menu__item-media {
+  flex-shrink: 0;
+  inline-size: 96px;
+  block-size: 96px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-soft);
+}
+
+@media (min-width: 720px) {
+  .menu__item-media {
+    inline-size: 128px;
+    block-size: 128px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu__item-media {
+    inline-size: 144px;
+    block-size: 144px;
+  }
+}
+
+.menu__item-img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.menu__item--with-image:hover .menu__item-img {
+  transform: scale(1.04);
+}
+
+.menu__item--oos .menu__item-img {
+  filter: grayscale(0.4);
+}
+
+.menu__item-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex: 1;
+  min-inline-size: 0;
 }
 
 .menu__item-head {

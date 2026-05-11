@@ -36,6 +36,18 @@ export default function Menu() {
             <h3 className="menu__group-title">פיצות</h3>
             <span className="menu__group-sub">11 פריטים · ממשולש ועד מגש משפחתי</span>
           </header>
+          <div className="menu__banner" aria-hidden="true">
+            <picture>
+              <source srcSet="/images/personal-pizza.webp" type="image/webp" />
+              <img
+                src="/images/personal-pizza.jpg"
+                alt=""
+                className="menu__banner-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
           <ul className="menu__items">
             {pizzas.map((item) => (
               <MenuItem key={item.id} item={item} />
@@ -71,6 +83,18 @@ export default function Menu() {
             <h3 className="menu__group-title">שתייה</h3>
             <span className="menu__group-sub">21 מבחר · בקבוקים גדולים, קטנים ופחיות</span>
           </header>
+          <div className="menu__banner" aria-hidden="true">
+            <picture>
+              <source srcSet="/images/drinks.webp" type="image/webp" />
+              <img
+                src="/images/drinks.jpg"
+                alt=""
+                className="menu__banner-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
 
           {Object.values(drinks).map((cat) => (
             <div key={cat.label} className="menu__drinks-block">
@@ -111,35 +135,52 @@ export default function Menu() {
 function MenuItem({ item, feature = false }) {
   const oos = item.outOfStock;
   const label = oos ? 'אזל מהמלאי' : 'הזמן';
+  const hasImage = Boolean(item.image);
 
   return (
-    <li className={`menu__item ${feature ? 'menu__item--feature' : ''} ${oos ? 'menu__item--oos' : ''}`}>
-      <div className="menu__item-head">
-        <div className="menu__item-title-row">
-          <h4 className="menu__item-name">{item.name}</h4>
-          <div className="menu__item-tags">
-            {item.popular && <span className="chip chip--popular">פופולרי</span>}
-            {item.signature && <span className="chip chip--gold">חתימת הבית</span>}
-          </div>
+    <li className={`menu__item ${feature ? 'menu__item--feature' : ''} ${oos ? 'menu__item--oos' : ''} ${hasImage ? 'menu__item--with-image' : ''}`}>
+      {hasImage && (
+        <div className="menu__item-media">
+          <picture>
+            {item.imageWebp && <source srcSet={item.imageWebp} type="image/webp" />}
+            <img
+              src={item.image}
+              alt={item.imageAlt || item.name}
+              className="menu__item-img"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
         </div>
-        {item.desc && <p className="menu__item-desc">{item.desc}</p>}
-      </div>
-      <div className="menu__item-foot">
-        <span className="menu__item-price ltr">₪{item.price}</span>
-        {oos ? (
-          <span className="menu__item-oos">{label}</span>
-        ) : (
-          <a
-            href={waLink(waMessages.item(item.name, item.price))}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="menu__item-order"
-            aria-label={`הזמן ${item.name} בוואטסאפ`}
-          >
-            <Icon name="whatsapp" size={16} />
-            <span>{label}</span>
-          </a>
-        )}
+      )}
+      <div className="menu__item-body">
+        <div className="menu__item-head">
+          <div className="menu__item-title-row">
+            <h4 className="menu__item-name">{item.name}</h4>
+            <div className="menu__item-tags">
+              {item.popular && <span className="chip chip--popular">פופולרי</span>}
+              {item.signature && <span className="chip chip--gold">חתימת הבית</span>}
+            </div>
+          </div>
+          {item.desc && <p className="menu__item-desc">{item.desc}</p>}
+        </div>
+        <div className="menu__item-foot">
+          <span className="menu__item-price ltr">₪{item.price}</span>
+          {oos ? (
+            <span className="menu__item-oos">{label}</span>
+          ) : (
+            <a
+              href={waLink(waMessages.item(item.name, item.price))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="menu__item-order"
+              aria-label={`הזמן ${item.name} בוואטסאפ`}
+            >
+              <Icon name="whatsapp" size={16} />
+              <span>{label}</span>
+            </a>
+          )}
+        </div>
       </div>
     </li>
   );

@@ -166,7 +166,7 @@
   white-space: nowrap;
 }
 
-/* === Media (illustration) === */
+/* === Media (photo) === */
 .hero__media {
   position: relative;
   inline-size: 100%;
@@ -175,10 +175,43 @@
   align-items: center;
 }
 
-.hero__art {
-  inline-size: min(460px, 100%);
-  block-size: auto;
+/* Warm halo behind the photo — preserves the glow the SVG used to provide */
+.hero__media::before {
+  content: '';
+  position: absolute;
+  inset: -8% -4%;
+  background:
+    radial-gradient(60% 55% at 50% 45%, rgba(253, 243, 223, 0.85), transparent 70%),
+    radial-gradient(70% 60% at 30% 70%, rgba(199, 45, 39, 0.08), transparent 75%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero__media-frame {
+  position: relative;
+  inline-size: min(520px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow:
+    0 24px 48px rgba(var(--color-shadow-ink), 0.14),
+    0 8px 18px rgba(var(--color-shadow-ink), 0.08);
+}
+
+.hero__media-frame picture {
+  display: contents;
+}
+
+@media (min-width: 900px) {
+  .hero__media-frame {
+    inline-size: min(560px, 100%);
+  }
+}
+
+.hero__photo {
   display: block;
-  filter: drop-shadow(0 24px 40px rgba(var(--color-shadow-ink), 0.10))
-          drop-shadow(0 8px 14px rgba(var(--color-shadow-ink), 0.06));
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
 }
