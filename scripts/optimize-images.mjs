@@ -21,7 +21,7 @@ const pad = (s, n) => String(s).padEnd(n);
 
 async function processOne(file) {
   const fullPath = join(IMAGES_DIR, file);
-  const { name, ext } = parse(file);
+  const { dir, name, ext } = parse(file);
   if (!SOURCE_EXT.has(ext.toLowerCase())) return null;
   if (name.endsWith('-thumb')) return null;
 
@@ -29,8 +29,8 @@ async function processOne(file) {
 
   const variants = [];
   for (const variant of [FULL, THUMB]) {
-    const outName = `${name}${variant.suffix}.webp`;
-    const outPath = join(IMAGES_DIR, outName);
+    const outBase = `${name}${variant.suffix}.webp`;
+    const outPath = join(IMAGES_DIR, dir, outBase);
 
     await sharp(fullPath)
       .rotate()
@@ -44,7 +44,7 @@ async function processOne(file) {
       .toFile(outPath);
 
     const newSize = (await stat(outPath)).size;
-    variants.push({ name: outName, size: newSize });
+    variants.push({ name: join(dir, outBase), size: newSize });
   }
 
   return {
@@ -55,7 +55,7 @@ async function processOne(file) {
 }
 
 async function main() {
-  const entries = await readdir(IMAGES_DIR);
+  const entries = await readdir(IMAGES_DIR, { recursive: true });
   const sources = entries.filter((f) => {
     const { name, ext } = parse(f);
     return SOURCE_EXT.has(ext.toLowerCase()) && !name.endsWith('-thumb');

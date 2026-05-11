@@ -6,7 +6,7 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: false,
-    open: false,
+    open: true,
   },
   build: {
     target: 'es2020',

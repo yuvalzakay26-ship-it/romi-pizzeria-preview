@@ -134,8 +134,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 42px;
-  block-size: 42px;
+  inline-size: 44px;
+  block-size: 44px;
   border-radius: var(--radius-pill);
   color: var(--color-ink);
   transition: background var(--duration-fast) var(--ease-out);
@@ -152,15 +152,21 @@
 }
 
 /* === Drawer === */
+/* Closed state: visibility:hidden removes the drawer from both paint AND scroll-overflow
+   calculations, so its off-screen slide-in transform can never leak back into view. */
 .navbar__drawer {
   position: fixed;
   inset: 0;
   z-index: var(--z-drawer);
+  visibility: hidden;
   pointer-events: none;
+  transition: visibility 0s linear var(--duration-base);
 }
 
 .navbar__drawer--open {
+  visibility: visible;
   pointer-events: auto;
+  transition: visibility 0s linear 0s;
 }
 
 .navbar__drawer-backdrop {
@@ -190,8 +196,9 @@
   padding-block: var(--space-5);
   padding-inline: var(--space-5);
   box-shadow: -20px 0 60px rgba(var(--color-shadow-ink), 0.15);
-  transform: translateX(100%); /* RTL: drawer slides from inline-end which is left */
-  transition: transform var(--duration-slow) var(--ease-out);
+  /* Slide from inline-end (right in RTL = where the burger is) */
+  transform: translateX(100%);
+  transition: transform var(--duration-base) var(--ease-out);
 }
 
 [dir="rtl"] .navbar__drawer-inner {

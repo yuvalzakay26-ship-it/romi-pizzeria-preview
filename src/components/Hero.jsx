@@ -64,9 +64,9 @@ export default function Hero() {
         <div className="hero__media">
           <div className="hero__media-frame">
             <picture>
-              <source srcSet="/images/hero-pizza.webp" type="image/webp" />
+              <source srcSet="/images/pizza/hero-pizza.webp" type="image/webp" />
               <img
-                src="/images/hero-pizza.jpg"
+                src="/images/pizza/hero-pizza.jpg"
                 alt="פיצה משפחתית טרייה מהתנור של פיצה רומי"
                 className="hero__photo"
                 width="1280"

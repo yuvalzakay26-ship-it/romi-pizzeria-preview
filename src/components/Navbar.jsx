@@ -31,9 +31,19 @@ export default function Navbar() {
     };
   }, [drawerOpen]);
 
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [drawerOpen]);
+
   const close = () => setDrawerOpen(false);
 
   return (
+    <>
     <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="container navbar__inner">
         <a href="#top" className="navbar__brand" onClick={close} aria-label="פיצה רומי — לראש העמוד">
@@ -80,17 +90,21 @@ export default function Navbar() {
             className="navbar__burger"
             aria-label="פתח תפריט"
             aria-expanded={drawerOpen}
+            aria-controls="navbar-drawer"
             onClick={() => setDrawerOpen(true)}
           >
             <Icon name="menu" size={24} />
           </button>
         </div>
       </div>
+    </header>
 
       <div
+        id="navbar-drawer"
         className={`navbar__drawer ${drawerOpen ? 'navbar__drawer--open' : ''}`}
         role="dialog"
         aria-modal="true"
+        aria-label="תפריט ניווט"
         aria-hidden={!drawerOpen}
       >
         <div className="navbar__drawer-inner">
@@ -99,7 +113,7 @@ export default function Navbar() {
             <button
               type="button"
               className="navbar__drawer-close"
-              aria-label="סגור תפריט"
+              aria-label="סגירת תפריט"
               onClick={close}
             >
               <Icon name="close" size={22} />
@@ -134,6 +148,6 @@ export default function Navbar() {
           tabIndex={drawerOpen ? 0 : -1}
         />
       </div>
-    </header>
+    </>
   );
 }

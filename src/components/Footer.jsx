@@ -62,16 +62,16 @@ export default function Footer() {
           <p className="footer__credit">
             אתר נבנה על-ידי{' '}
             <a
-              href="https://yuval.digital"
+              href="https://yuvaldigital.co.il/he"
               target="_blank"
               rel="noopener noreferrer"
               className="footer__credit-link"
             >
-              yuval.digital
+              יובל דיגיטל
             </a>
             <span className="footer__credit-sep">·</span>
             <a
-              href="https://yuval.digital"
+              href="https://yuvaldigital.co.il/he"
               target="_blank"
               rel="noopener noreferrer"
               className="footer__credit-link footer__credit-link--soft"

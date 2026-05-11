@@ -1,29 +1,37 @@
-import { useState, useEffect } from 'react';
 import Icon from './Icon';
 import { pizzas, pastries, drinks } from '../data/menu';
-import { waLink, waMessages } from '../lib/whatsapp';
+import { waLink, waMessages, PHONE_DIAL, PHONE_DISPLAY } from '../lib/whatsapp';
 import './Menu.css';
-
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia(query).matches : false
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia(query);
-    const onChange = (e) => setMatches(e.matches);
-    setMatches(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, [query]);
-
-  return matches;
-}
 
 const navChips = [
   { href: '#pizzas',   label: 'פיצות',           count: pizzas.length },
   { href: '#pastries', label: 'מאפים תימניים',   count: pastries.length, accent: true },
   { href: '#drinks',   label: 'שתייה',           count: 21 },
+];
+
+const flagshipPizzas = pizzas.filter((p) => p.section === 'flagship');
+const classicPizzas = pizzas.filter((p) => p.section === 'classic');
+
+const drinkGroups = [
+  {
+    key: 'large',
+    label: drinks.large.label,
+    priceLabel: drinks.large.priceLabel,
+    price: drinks.large.price,
+    items: drinks.large.items,
+    gridClass: 'menu__drinks-list--cols-3',
+  },
+  {
+    key: 'small-cans',
+    label: 'קטנים ופחיות',
+    priceLabel: drinks.small.priceLabel,
+    price: drinks.small.price,
+    items: [
+      ...drinks.small.items.map((it) => ({ ...it, subtype: 'בקבוק' })),
+      ...drinks.cans.items.map((it) => ({ ...it, subtype: 'פחית' })),
+    ],
+    gridClass: 'menu__drinks-list--cols-2',
+  },
 ];
 
 export default function Menu() {
@@ -49,27 +57,36 @@ export default function Menu() {
 
         {/* === Pizzas === */}
         <div className="menu__group" id="pizzas">
-          <header className="menu__group-head">
-            <h3 className="menu__group-title">פיצות</h3>
-            <span className="menu__group-sub">11 פריטים · ממשולש ועד מגש משפחתי</span>
-          </header>
-          <div className="menu__banner" aria-hidden="true">
-            <picture>
-              <source srcSet="/images/personal-pizza.webp" type="image/webp" />
-              <img
-                src="/images/personal-pizza.jpg"
-                alt=""
-                className="menu__banner-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
+          <div className="menu__drinks-inner">
+            <header className="menu__group-head">
+              <h3 className="menu__group-title">פיצות</h3>
+              <span className="menu__group-sub">11 פריטים · ממשולש ועד מגש משפחתי</span>
+            </header>
+
+            <div className="menu__drinks-block">
+              <div className="menu__drinks-block-head">
+                <span className="menu__drinks-block-name">הדגלים שלנו</span>
+                <span className="menu__drinks-block-price">המוצרים המצולמים בתפריט</span>
+              </div>
+              <ul className="menu__pizza-grid">
+                {flagshipPizzas.map((item, idx) => (
+                  <PizzaCard key={item.id} item={item} eager={idx === 0} />
+                ))}
+              </ul>
+            </div>
+
+            <div className="menu__drinks-block">
+              <div className="menu__drinks-block-head">
+                <span className="menu__drinks-block-name">משולש לכל ארוחה</span>
+                <span className="menu__drinks-block-price">הקלאסיקות לארוחה מהירה</span>
+              </div>
+              <ul className="menu__drinks-list menu__drinks-list--cols-2">
+                {classicPizzas.map((item) => (
+                  <MenuRow key={item.id} item={item} price={item.price} />
+                ))}
+              </ul>
+            </div>
           </div>
-          <ul className="menu__items">
-            {pizzas.map((item) => (
-              <MenuItem key={item.id} item={item} />
-            ))}
-          </ul>
         </div>
 
         {/* === Yemenite pastries (visually distinct) === */}
@@ -96,36 +113,40 @@ export default function Menu() {
 
         {/* === Drinks === */}
         <div className="menu__group" id="drinks">
-          <header className="menu__group-head">
-            <h3 className="menu__group-title">שתייה</h3>
-            <span className="menu__group-sub">21 מבחר · בקבוקים גדולים, קטנים ופחיות</span>
-          </header>
-          <div className="menu__banner" aria-hidden="true">
-            <picture>
-              <source srcSet="/images/drinks.webp" type="image/webp" />
-              <img
-                src="/images/drinks.jpg"
-                alt=""
-                className="menu__banner-img"
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </div>
+          <div className="menu__drinks-inner">
+            <header className="menu__group-head">
+              <h3 className="menu__group-title">שתייה</h3>
+              <span className="menu__group-sub">21 מבחר · בקבוקים גדולים, קטנים ופחיות</span>
+            </header>
 
-          {Object.values(drinks).map((cat) => (
-            <div key={cat.label} className="menu__drinks-block">
-              <div className="menu__drinks-block-head">
-                <span className="menu__drinks-block-name">{cat.label}</span>
-                <span className="menu__drinks-block-price">{cat.priceLabel} לפריט</span>
+            {drinkGroups.map((group) => (
+              <div key={group.key} className="menu__drinks-block">
+                <div className="menu__drinks-block-head">
+                  <span className="menu__drinks-block-name">{group.label}</span>
+                  <span className="menu__drinks-block-price">{group.priceLabel} לפריט</span>
+                </div>
+                <ul className={`menu__drinks-list ${group.gridClass}`}>
+                  {group.items.map((it) => (
+                    <MenuRow key={it.id} item={it} price={group.price} />
+                  ))}
+                  {group.key === 'large' && (
+                    <li className="menu__drink menu__drink--filler" role="presentation">
+                      <span className="menu__drink-filler-text">
+                        משלוח חינם מעל ₪74 ·{' '}
+                        <a
+                          href={`tel:${PHONE_DIAL}`}
+                          className="menu__drink-filler-phone ltr"
+                          aria-label={`התקשרו לפיצה רומי — ${PHONE_DISPLAY}`}
+                        >
+                          {PHONE_DISPLAY}
+                        </a>
+                      </span>
+                    </li>
+                  )}
+                </ul>
               </div>
-              <ul className="menu__drinks-grid">
-                {cat.items.map((it) => (
-                  <DrinkCard key={it.id} item={it} price={cat.price} />
-                ))}
-              </ul>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <p className="menu__footnote">
@@ -191,65 +212,67 @@ function MenuItem({ item, feature = false }) {
   );
 }
 
-function DrinkCard({ item, price }) {
-  const [isFlipped, setIsFlipped] = useState(false);
-  const hasHover = useMediaQuery('(hover: hover)');
-
-  const toggle = () => setIsFlipped((v) => !v);
-
-  const handleClick = () => {
-    if (!hasHover) toggle();
-  };
-
-  const handleKeyDown = (e) => {
-    if (!hasHover && (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      toggle();
-    }
-  };
-
+function MenuRow({ item, price }) {
   return (
-    <li
-      className={`menu__drink-flip${isFlipped ? ' is-flipped' : ''}`}
-      onClick={handleClick}
-      onKeyDown={handleKeyDown}
-      role={!hasHover ? 'button' : undefined}
-      tabIndex={!hasHover ? 0 : undefined}
-      aria-pressed={!hasHover ? isFlipped : undefined}
-    >
-      <div className="menu__drink-flip-inner">
-        <div className="menu__drink-face menu__drink-face--front" aria-hidden={isFlipped}>
-          {item.image && (
-            <div className="menu__drink-image">
-              <picture>
-                {item.imageWebp && <source srcSet={item.imageWebp} type="image/webp" />}
-                <img
-                  src={item.image}
-                  alt={item.imageAlt || item.name}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-          )}
+    <li className="menu__drink">
+      <span className="menu__drink-name">
+        {item.name}
+        {item.subtype && <span className="menu__drink-tag"> · {item.subtype}</span>}
+      </span>
+      <span className="menu__drink-price ltr">₪{price}</span>
+      <a
+        href={waLink(waMessages.item(item.name, price))}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="menu__drink-order"
+        aria-label={`הזמן ${item.name} בוואטסאפ`}
+      >
+        <Icon name="whatsapp" size={14} />
+        <span>הזמן</span>
+      </a>
+    </li>
+  );
+}
+
+function PizzaCard({ item, eager = false }) {
+  const oos = item.outOfStock;
+  return (
+    <li className={`menu__pizza-card${oos ? ' menu__pizza-card--oos' : ''}`}>
+      <div className="menu__pizza-card-media">
+        <picture>
+          {item.imageWebp && <source type="image/webp" srcSet={item.imageWebp} />}
+          <img
+            src={item.image}
+            alt={item.imageAlt || item.name}
+            width="600"
+            height="450"
+            loading={eager ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <div className="menu__pizza-card-body">
+        <div className="menu__pizza-card-head">
+          <h4 className="menu__pizza-card-name">{item.name}</h4>
+          {item.popular && <span className="chip chip--popular">פופולרי</span>}
         </div>
-        <div
-          className="menu__drink-face menu__drink-face--back"
-          aria-hidden={!hasHover && !isFlipped}
-        >
-          <h4 className="menu__drink-name">{item.name}</h4>
-          <p className="menu__drink-price ltr">₪{price}</p>
-          <a
-            className="menu__drink-cta"
-            href={waLink(waMessages.item(item.name, price))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`הזמן ${item.name} בוואטסאפ`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <Icon name="whatsapp" size={14} />
-            <span>הזמן</span>
-          </a>
+        {item.desc && <p className="menu__pizza-card-desc">{item.desc}</p>}
+        <div className="menu__pizza-card-foot">
+          <span className="menu__pizza-card-price ltr">₪{item.price}</span>
+          {oos ? (
+            <span className="menu__item-oos">אזל מהמלאי</span>
+          ) : (
+            <a
+              href={waLink(waMessages.item(item.name, item.price))}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="menu__item-order"
+              aria-label={`הזמן ${item.name} בוואטסאפ`}
+            >
+              <Icon name="whatsapp" size={16} />
+              <span>הזמן</span>
+            </a>
+          )}
         </div>
       </div>
     </li>
