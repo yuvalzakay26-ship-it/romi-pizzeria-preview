@@ -1,7 +1,24 @@
+import { useState, useEffect } from 'react';
 import Icon from './Icon';
 import { pizzas, pastries, drinks } from '../data/menu';
 import { waLink, waMessages } from '../lib/whatsapp';
 import './Menu.css';
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia(query).matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const onChange = (e) => setMatches(e.matches);
+    setMatches(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, [query]);
+
+  return matches;
+}
 
 const navChips = [
   { href: '#pizzas',   label: 'פיצות',           count: pizzas.length },
@@ -104,32 +121,7 @@ export default function Menu() {
               </div>
               <ul className="menu__drinks-grid">
                 {cat.items.map((it) => (
-                  <li key={it.id} className={`menu__drink ${it.image ? 'menu__drink--with-image' : ''}`}>
-                    {it.image && (
-                      <div className="menu__drink-media">
-                        <picture>
-                          {it.imageWebp && <source srcSet={it.imageWebp} type="image/webp" />}
-                          <img
-                            src={it.image}
-                            alt={it.imageAlt || it.name}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </picture>
-                      </div>
-                    )}
-                    <span className="menu__drink-name">{it.name}</span>
-                    <a
-                      href={waLink(waMessages.item(it.name, cat.price))}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="menu__drink-order"
-                      aria-label={`הזמן ${it.name} בוואטסאפ`}
-                    >
-                      <Icon name="whatsapp" size={14} />
-                      <span>הזמן</span>
-                    </a>
-                  </li>
+                  <DrinkCard key={it.id} item={it} price={cat.price} />
                 ))}
               </ul>
             </div>
@@ -193,6 +185,71 @@ function MenuItem({ item, feature = false }) {
               <span>{label}</span>
             </a>
           )}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function DrinkCard({ item, price }) {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const hasHover = useMediaQuery('(hover: hover)');
+
+  const toggle = () => setIsFlipped((v) => !v);
+
+  const handleClick = () => {
+    if (!hasHover) toggle();
+  };
+
+  const handleKeyDown = (e) => {
+    if (!hasHover && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      toggle();
+    }
+  };
+
+  return (
+    <li
+      className={`menu__drink-flip${isFlipped ? ' is-flipped' : ''}`}
+      onClick={handleClick}
+      onKeyDown={handleKeyDown}
+      role={!hasHover ? 'button' : undefined}
+      tabIndex={!hasHover ? 0 : undefined}
+      aria-pressed={!hasHover ? isFlipped : undefined}
+    >
+      <div className="menu__drink-flip-inner">
+        <div className="menu__drink-face menu__drink-face--front" aria-hidden={isFlipped}>
+          {item.image && (
+            <div className="menu__drink-image">
+              <picture>
+                {item.imageWebp && <source srcSet={item.imageWebp} type="image/webp" />}
+                <img
+                  src={item.image}
+                  alt={item.imageAlt || item.name}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
+            </div>
+          )}
+        </div>
+        <div
+          className="menu__drink-face menu__drink-face--back"
+          aria-hidden={!hasHover && !isFlipped}
+        >
+          <h4 className="menu__drink-name">{item.name}</h4>
+          <p className="menu__drink-price ltr">₪{price}</p>
+          <a
+            className="menu__drink-cta"
+            href={waLink(waMessages.item(item.name, price))}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`הזמן ${item.name} בוואטסאפ`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Icon name="whatsapp" size={14} />
+            <span>הזמן</span>
+          </a>
         </div>
       </div>
     </li>
