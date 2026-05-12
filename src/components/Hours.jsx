@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import Icon from './Icon';
 import { weekHours, getOpenStatus } from '../data/hours';
 import './Hours.css';
 
@@ -24,13 +23,13 @@ export default function Hours() {
   return (
     <section className="hours section" id="hours">
       <div className="container">
-        <div className="hours__head">
+        <div className="hours__head" data-reveal>
           <span className="eyebrow">שעות פתיחה</span>
           <h2 className="section-title">מתי אנחנו עובדים בשבילכם</h2>
         </div>
 
-        <div className="hours__card">
-          <div className="hours__status">
+        <div className="hours__card" data-reveal data-reveal-delay="1">
+          <div className={`hours__status hours__status--${status.open ? 'open' : 'closed'}`}>
             <span className={`hours__pulse hours__pulse--${status.open ? 'open' : 'closed'}`} aria-hidden="true" />
             <div className="hours__status-text">
               <span className="hours__status-label">{status.label}</span>
@@ -54,21 +53,15 @@ export default function Hours() {
                     {isToday && <span className="hours__today-flag">היום</span>}
                   </span>
                   <span className="hours__row-hours ltr">{row.hours}</span>
-                  {row.sub && <span className="hours__row-sub">{row.sub}</span>}
+                  {isMotzash && (
+                    <span className="hours__row-sub">
+                      פותחים מיד עם צאת השבת — ההזמנות מתקבלות ראשון-ראשון
+                    </span>
+                  )}
                 </li>
               );
             })}
           </ul>
-
-          <div className="hours__motzash">
-            <span className="hours__motzash-icon">
-              <Icon name="moon" size={18} />
-            </span>
-            <p className="hours__motzash-text">
-              <strong>מוצ״ש 20:25</strong> — פותחים מיד עם צאת השבת, בדיוק כשמעלה אדומים רעבה
-              לפיצה. ההזמנות מתקבלות ראשון-ראשון.
-            </p>
-          </div>
         </div>
       </div>
     </section>

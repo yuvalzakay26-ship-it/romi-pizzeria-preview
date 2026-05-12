@@ -28,7 +28,7 @@ export default function Why() {
   return (
     <section className="why section section--soft">
       <div className="container">
-        <div className="why__head">
+        <div className="why__head" data-reveal>
           <span className="eyebrow">למה פיצה רומי</span>
           <h2 className="section-title">
             פיצה אמיתית. אנשים אמיתיים.
@@ -38,8 +38,13 @@ export default function Why() {
         </div>
 
         <ul className="why__grid">
-          {reasons.map((r) => (
-            <li key={r.title} className="why__card">
+          {reasons.map((r, idx) => (
+            <li
+              key={r.title}
+              className="why__card"
+              data-reveal
+              data-reveal-delay={Math.min(idx, 4)}
+            >
               <span className="why__icon">
                 <Icon name={r.icon} size={24} />
               </span>

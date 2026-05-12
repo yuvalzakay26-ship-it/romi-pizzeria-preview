@@ -49,6 +49,11 @@
   transform: translateY(-1px);
 }
 
+.menu__chip:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
 .menu__chip--accent {
   background: var(--color-accent-soft);
   color: var(--color-accent-deep);
@@ -59,6 +64,21 @@
   background: var(--color-accent);
   color: #fff;
   border-color: transparent;
+}
+
+/* Scroll-spy active state — wins over accent (specificity) */
+.menu__chip--active,
+.menu__chip--accent.menu__chip--active {
+  background: var(--color-ink);
+  color: #fff;
+  border-color: var(--color-ink);
+  box-shadow: 0 4px 14px rgba(var(--color-shadow-ink), 0.18);
+}
+
+.menu__chip--active .menu__chip-count,
+.menu__chip--accent.menu__chip--active .menu__chip-count {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
 }
 
 .menu__chip-count {
@@ -229,6 +249,18 @@
   block-size: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.menu__pizza-card-fallback {
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(199, 45, 39, 0.10), transparent 70%),
+    linear-gradient(135deg, var(--color-bg-warm) 0%, var(--color-bg-cream) 100%);
+  color: var(--color-accent);
 }
 
 .menu__pizza-card-body {
@@ -494,6 +526,16 @@
 .menu__item-order:hover {
   background: var(--color-accent);
   transform: translateY(-1px);
+}
+
+.menu__item-order:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+
+.menu__drink-order:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
 }
 
 .menu__item--feature .menu__item-order {

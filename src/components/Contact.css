@@ -3,6 +3,22 @@
   text-align: start;
 }
 
+.contact__address {
+  margin-block-start: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-ink-soft);
+  letter-spacing: var(--tracking-snug);
+}
+
+.contact__address-pin {
+  color: var(--color-accent);
+  display: inline-flex;
+}
+
 .contact__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -34,6 +50,11 @@
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: var(--color-ink-faint);
+}
+
+.contact__card:active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 100ms;
 }
 
 .contact__card--primary {

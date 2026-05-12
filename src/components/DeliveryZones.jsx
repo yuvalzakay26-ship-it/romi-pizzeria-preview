@@ -10,7 +10,7 @@ export default function DeliveryZones() {
   return (
     <section className="zones section section--soft" id="zones">
       <div className="container">
-        <div className="zones__head">
+        <div className="zones__head" data-reveal>
           <span className="eyebrow">אזורי משלוח</span>
           <h2 className="section-title">אנחנו מגיעים אליך</h2>
           <p className="section-sub">
@@ -21,7 +21,7 @@ export default function DeliveryZones() {
 
         <div className="zones__layout">
           {/* Free city zone — featured card */}
-          <article className="zones__hero">
+          <article className="zones__hero" data-reveal>
             <header className="zones__hero-head">
               <span className="chip chip--success">משלוח חינם</span>
               <h3 className="zones__hero-title">{city.name}</h3>
@@ -46,7 +46,7 @@ export default function DeliveryZones() {
           </article>
 
           {/* Other zones list */}
-          <article className="zones__list">
+          <article className="zones__list" data-reveal data-reveal-delay="1">
             <header className="zones__list-head">
               <h3 className="zones__list-title">אזורים נוספים</h3>
               <span className="zones__list-sub">משלוח קבוע ₪15</span>
@@ -68,7 +68,7 @@ export default function DeliveryZones() {
           </article>
         </div>
 
-        <aside className="zones__note">
+        <aside className="zones__note" data-reveal>
           <span className="zones__note-icon">
             <Icon name="shield" size={20} />
           </span>

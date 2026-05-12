@@ -136,7 +136,8 @@ main {
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.98);
+  transition-duration: 100ms;
 }
 
 .btn--primary {
@@ -247,4 +248,32 @@ main {
 ::selection {
   background: var(--color-accent);
   color: #fff;
+}
+
+/* === Scroll reveal === */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 480ms var(--ease-out),
+    transform 480ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal-delay='1'] { transition-delay: 60ms; }
+[data-reveal-delay='2'] { transition-delay: 120ms; }
+[data-reveal-delay='3'] { transition-delay: 180ms; }
+[data-reveal-delay='4'] { transition-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

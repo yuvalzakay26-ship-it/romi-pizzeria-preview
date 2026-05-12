@@ -1,15 +1,26 @@
+import { useEffect, useState } from 'react';
 import Icon from './Icon';
 import { waLink, waMessages } from '../lib/whatsapp';
+import { getOpenStatus } from '../data/hours';
 import './Hero.css';
 
-const trustItems = [
+const staticTrustItems = [
   { icon: 'kosher', label: 'כשר מהדרין' },
   { icon: 'stone', label: 'אפייה על אבן' },
   { icon: 'truck', label: 'משלוח חינם בעיר' },
-  { icon: 'moon', label: 'פתוח במוצ״ש מ-20:25' },
 ];
 
 export default function Hero() {
+  const [status, setStatus] = useState(() => getOpenStatus());
+  const [photoFailed, setPhotoFailed] = useState(false);
+
+  useEffect(() => {
+    const refresh = () => setStatus(getOpenStatus());
+    refresh();
+    const id = setInterval(refresh, 60_000);
+    return () => clearInterval(id);
+  }, []);
+
   return (
     <section className="hero" id="top">
       <div className="hero__bg" aria-hidden="true" />
@@ -50,7 +61,7 @@ export default function Hero() {
           </div>
 
           <ul className="hero__trust">
-            {trustItems.map((t) => (
+            {staticTrustItems.map((t) => (
               <li key={t.label} className="hero__trust-item">
                 <span className="hero__trust-icon">
                   <Icon name={t.icon} size={18} />
@@ -58,24 +69,41 @@ export default function Hero() {
                 <span className="hero__trust-label">{t.label}</span>
               </li>
             ))}
+            <li
+              className={`hero__trust-item hero__trust-item--live hero__trust-item--${status.open ? 'open' : 'closed'}`}
+              aria-live="polite"
+            >
+              <span className="hero__trust-icon hero__trust-icon--live" aria-hidden="true">
+                <span className={`hero__pulse hero__pulse--${status.open ? 'open' : 'closed'}`} />
+              </span>
+              <span className="hero__trust-label">{status.heroLabel}</span>
+            </li>
           </ul>
         </div>
 
         <div className="hero__media">
           <div className="hero__media-frame">
-            <picture>
-              <source srcSet="/images/pizza/hero-pizza.webp" type="image/webp" />
-              <img
-                src="/images/pizza/hero-pizza.jpg"
-                alt="פיצה משפחתית טרייה מהתנור של פיצה רומי"
-                className="hero__photo"
-                width="1280"
-                height="960"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </picture>
+            {photoFailed ? (
+              <div className="hero__photo-fallback" role="img" aria-label="פיצה רומי">
+                <Icon name="romi" size={80} />
+                <span className="hero__photo-fallback-text">פיצה רומי</span>
+              </div>
+            ) : (
+              <picture>
+                <source srcSet="/images/pizza/hero-pizza.webp" type="image/webp" />
+                <img
+                  src="/images/pizza/hero-pizza.jpg"
+                  alt="פיצה משפחתית טרייה מהתנור של פיצה רומי"
+                  className="hero__photo"
+                  width="1280"
+                  height="960"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  onError={() => setPhotoFailed(true)}
+                />
+              </picture>
+            )}
           </div>
         </div>
       </div>
