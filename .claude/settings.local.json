@@ -71,7 +71,17 @@
       "Bash(npx --no-install lighthouse http://localhost:4173/ --quiet --chrome-flags=\"--headless --no-sandbox\" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --form-factor=mobile --throttling-method=simulate --screenEmulation.mobile --screenEmulation.width=390 --screenEmulation.height=844 --screenEmulation.deviceScaleFactor=3 --output=json --output-path=./.lh-baseline.json)",
       "Bash(kill bfa8deiqk *)",
       "Bash(npx --no-install lighthouse http://localhost:4173/ --quiet --chrome-flags=\"--headless --no-sandbox\" --preset=desktop --only-categories=performance,accessibility,best-practices,seo --form-factor=mobile --throttling-method=simulate --screenEmulation.mobile --screenEmulation.width=390 --screenEmulation.height=844 --screenEmulation.deviceScaleFactor=3 --output=json --output-path=./.lh-final.json)",
-      "Bash(kill b8cdqqujw *)"
+      "Bash(kill b8cdqqujw *)",
+      "Bash(mkdir -p public/images/pastry)",
+      "Bash(mv public/images/PastryKada.png public/images/pastry/kadeh.png)",
+      "Bash(mv public/images/melawahPizza.png public/images/pastry/malawach.png)",
+      "Bash(mv public/images/garlicbread.png public/images/pastry/garlic-bread.png)",
+      "Read(//c/Users/COMPUTER/AppData/Local/Temp/claude/C--Users-COMPUTER-Desktop-------------------------------------mockup-pizza-romi/84a88351-c2f2-400a-958a-ed15607a0c67/tasks/**)",
+      "Bash(curl -s http://localhost:5175/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{size_download}\\\\n\" http://localhost:5175/images/pastry/kadeh.webp)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{size_download}\\\\n\" http://localhost:5175/images/pastry/malawach.webp)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{size_download}\\\\n\" http://localhost:5175/images/pastry/garlic-bread.webp)",
+      "Bash(npx lighthouse *)"
     ]
   }
 }

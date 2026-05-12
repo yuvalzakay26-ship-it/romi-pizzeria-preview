@@ -12,6 +12,8 @@ const navChips = [
 
 const flagshipPizzas = pizzas.filter((p) => p.section === 'flagship');
 const classicPizzas = pizzas.filter((p) => p.section === 'classic');
+const featuredPastries = pastries.filter((p) => p.section === 'featured');
+const variantPastries = pastries.filter((p) => p.section === 'variants');
 
 const drinkGroups = [
   {
@@ -140,24 +142,45 @@ export default function Menu() {
 
         {/* === Yemenite pastries (visually distinct) === */}
         <div className="menu__group menu__group--feature" id="pastries">
-          <header className="menu__group-head menu__group-head--feature">
-            <div>
-              <span className="menu__group-flag">המיוחדים שלנו</span>
-              <h3 className="menu__group-title">מאפים תימניים</h3>
-              <p className="menu__group-tagline">
-                קאדה ומלאווח מהאבן — מסורת תימנית אמיתית, לצד פיצה איטלקית. הפריטים
-                שאי אפשר למצוא באף פיצרייה אחרת במעלה אדומים.
-              </p>
+          <div className="menu__drinks-inner">
+            <header className="menu__group-head menu__group-head--feature">
+              <div>
+                <span className="menu__group-flag">המיוחדים שלנו</span>
+                <h3 className="menu__group-title">מאפים תימניים</h3>
+                <p className="menu__group-tagline">
+                  קאדה ומלאווח מהאבן — מסורת תימנית אמיתית, לצד פיצה איטלקית. הפריטים
+                  שאי אפשר למצוא באף פיצרייה אחרת במעלה אדומים.
+                </p>
+              </div>
+              <span className="menu__group-mark" aria-hidden="true">
+                <Icon name="spark" size={28} />
+              </span>
+            </header>
+
+            <div className="menu__drinks-block">
+              <div className="menu__drinks-block-head">
+                <span className="menu__drinks-block-name">החתימות שלנו</span>
+                <span className="menu__drinks-block-price">המאפים שאי אפשר לאכול במקום אחר במעלה אדומים</span>
+              </div>
+              <ul className="menu__pizza-grid">
+                {featuredPastries.map((item) => (
+                  <PizzaCard key={item.id} item={item} />
+                ))}
+              </ul>
             </div>
-            <span className="menu__group-mark" aria-hidden="true">
-              <Icon name="spark" size={28} />
-            </span>
-          </header>
-          <ul className="menu__items menu__items--feature">
-            {pastries.map((item) => (
-              <MenuItem key={item.id} item={item} feature />
-            ))}
-          </ul>
+
+            <div className="menu__drinks-block">
+              <div className="menu__drinks-block-head">
+                <span className="menu__drinks-block-name">וריאציות עם תוספות</span>
+                <span className="menu__drinks-block-price">אותם מאפים, עם תוספות נוספות</span>
+              </div>
+              <ul className="menu__drinks-list menu__drinks-list--cols-2">
+                {variantPastries.map((item) => (
+                  <MenuRow key={item.id} item={item} price={item.price} />
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
 
         {/* === Drinks === */}
@@ -204,60 +227,6 @@ export default function Menu() {
         </p>
       </div>
     </section>
-  );
-}
-
-function MenuItem({ item, feature = false }) {
-  const oos = item.outOfStock;
-  const label = oos ? 'אזל מהמלאי' : 'הזמן';
-  const hasImage = Boolean(item.image);
-
-  return (
-    <li className={`menu__item ${feature ? 'menu__item--feature' : ''} ${oos ? 'menu__item--oos' : ''} ${hasImage ? 'menu__item--with-image' : ''}`}>
-      {hasImage && (
-        <div className="menu__item-media">
-          <picture>
-            {item.imageWebp && <source srcSet={item.imageWebp} type="image/webp" />}
-            <img
-              src={item.image}
-              alt={item.imageAlt || item.name}
-              className="menu__item-img"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-        </div>
-      )}
-      <div className="menu__item-body">
-        <div className="menu__item-head">
-          <div className="menu__item-title-row">
-            <h4 className="menu__item-name">{item.name}</h4>
-            <div className="menu__item-tags">
-              {item.popular && <span className="chip chip--popular">פופולרי</span>}
-              {item.signature && <span className="chip chip--gold">חתימת הבית</span>}
-            </div>
-          </div>
-          {item.desc && <p className="menu__item-desc">{item.desc}</p>}
-        </div>
-        <div className="menu__item-foot">
-          <span className="menu__item-price ltr">₪{item.price}</span>
-          {oos ? (
-            <span className="menu__item-oos">{label}</span>
-          ) : (
-            <a
-              href={waLink(waMessages.item(item.name, item.price))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="menu__item-order"
-              aria-label={`הזמן ${item.name} בוואטסאפ`}
-            >
-              <Icon name="whatsapp" size={16} />
-              <span>{label}</span>
-            </a>
-          )}
-        </div>
-      </div>
-    </li>
   );
 }
 
